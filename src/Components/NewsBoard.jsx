@@ -19,17 +19,22 @@ const NewsBoard = ({ category }) => {
       <h2 className="text-center fw-bold mb-4 fade-in">
         Latest <span className="badge bg-danger">News</span>
       </h2>
-      <div className="d-flex flex-wrap justify-content-center">
-        {articles.map((news, index) => (
-          <NewsItem
-            key={index}
-            title={news.title}
-            description={news.description}
-            src={news.urlToImage}
-            url={news.url}
-          />
-        ))}
-      </div>
+  <div className="d-flex flex-wrap justify-content-center">
+    {articles && articles.length > 0 ? (
+    articles.map((news, index) => (
+      <NewsItem
+        key={index}
+        title={news.title}
+        description={news.description}
+        src={news.urlToImage}
+        url={news.url}
+      />
+    ))
+  ) : (
+    <p>No news available</p>
+  )}
+</div>
+
     </div>
   );
 };
